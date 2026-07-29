@@ -8,6 +8,13 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   configureApp(app);
 
+  app.getHttpAdapter().get('/', (req, res) => {
+    res.json({
+      success: true,
+      message: 'RiverCash Loans Backend API is running successfully.',
+    });
+  });
+
   const port = process.env.PORT ?? 4000;
   await app.listen(port);
 
