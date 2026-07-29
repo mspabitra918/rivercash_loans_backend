@@ -16,7 +16,7 @@ import {
 } from './loan-application.model';
 import { resolvePagination } from '../common/utils/pagination';
 import { Op, Sequelize } from 'sequelize';
-import { EncryptionService } from 'src/common/crypto/encryption.service';
+import { EncryptionService } from '../common/crypto/encryption.service';
 // import { CrmService } from 'src/crm/crm.service';
 export interface RequestMeta {
   ipAddress: string;

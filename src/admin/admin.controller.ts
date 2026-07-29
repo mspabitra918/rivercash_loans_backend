@@ -12,8 +12,8 @@ import { Roles } from '../common/decorators/roles.decorator';
 import { UserRole } from '../common/enums/user-role.enum';
 import { ContactService } from '../contacts/contacts.service';
 import { LoanApplicationsService } from 'src/applications/loan-applications.service';
-import { UnsubscribeService } from 'src/unsubscribe/unsubscribe.service';
-import { DoNotSellService } from 'src/do-not-sell/do-not-sell.service';
+import { UnsubscribeService } from '../unsubscribe/unsubscribe.service';
+import { DoNotSellService } from '../do-not-sell/do-not-sell.service';
 
 @Controller('api/v1/admin')
 @UseGuards(JwtAuthGuard, RolesGuard)

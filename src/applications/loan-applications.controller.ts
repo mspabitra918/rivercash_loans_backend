@@ -10,7 +10,7 @@ import {
   Req,
 } from '@nestjs/common';
 import { LoanApplicationsService } from './loan-applications.service';
-import { getClientIp } from 'src/common/utils/get-client-ip';
+import { getClientIp } from '../common/utils/get-client-ip';
 import { CreateLoanApplicationDto } from './dto/create-loan-application.dto';
 
 @Controller('api/v1/lead')
