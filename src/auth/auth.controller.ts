@@ -33,7 +33,7 @@ export class AuthController {
 
   @UseGuards(JwtAuthGuard)
   @Get('me')
-  async me(@CurrentUser() user: any) {
+  me(@CurrentUser() user: any) {
     try {
       return { message: 'Current user', data: user };
     } catch (err) {
