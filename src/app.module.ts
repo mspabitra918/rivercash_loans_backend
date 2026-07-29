@@ -16,6 +16,7 @@ import { UnsubscribeModule } from './unsubscribe/unsubscribe.module';
 import { Unsubscribe } from './unsubscribe/models/unsubscribe.model';
 import { AdminModule } from './admin/admin.module';
 import { RecaptchaService } from './recaptcha/recaptcha.service';
+import { MailModule } from './mail/mail.module';
 
 @Module({
   imports: [
@@ -82,6 +83,7 @@ import { RecaptchaService } from './recaptcha/recaptcha.service';
     DoNotSellModule,
     UnsubscribeModule,
     AdminModule,
+    MailModule,
   ],
   providers: [RecaptchaService],
 })

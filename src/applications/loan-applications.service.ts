@@ -16,8 +16,10 @@ import {
 } from './loan-application.model';
 import { resolvePagination } from '../common/utils/pagination';
 import { Op, Sequelize } from 'sequelize';
-import { EncryptionService } from '../common/crypto/encryption.service';
-import { RecaptchaService } from 'src/recaptcha/recaptcha.service';
+// import { EncryptionService } from '../common/crypto/encryption.service';
+// import { RecaptchaService } from 'src/recaptcha/recaptcha.service';
+import { MailService } from '../mail/mail.service';
+// import { CrmService } from 'src/crm/crm.service';
 // import { CrmService } from 'src/crm/crm.service';
 export interface RequestMeta {
   ipAddress: string;
@@ -37,9 +39,9 @@ export class LoanApplicationsService {
   constructor(
     @InjectModel(LoanApplication)
     private readonly loanApplicationRepository: typeof LoanApplication,
-    private readonly encryption: EncryptionService,
-    private readonly recaptchaService: RecaptchaService,
-
+    // private readonly encryption: EncryptionService,
+    // private readonly recaptchaService: RecaptchaService,
+    private readonly mailService: MailService,
     // private readonly crmService: CrmService,
   ) {}
 
@@ -84,7 +86,7 @@ export class LoanApplicationsService {
       // }
 
       // TODO: Save in database
-      await this.loanApplicationRepository.create({
+      const application = await this.loanApplicationRepository.create({
         // Loan
         desired_loan_amount: dto.desiredLoanAmount ?? 0,
         zip_zode: dto.zipCode ?? '',
@@ -134,12 +136,30 @@ export class LoanApplicationsService {
         consent_user_agent: userAgent ?? '',
       });
 
+      // 5. Send confirmation email
+      try {
+        await this.mailService.sendApplicationConfirmation(
+          application.email ?? '',
+          application.first_name ?? '',
+          application.last_name ?? '',
+          application.id,
+          Number(dto.desiredLoanAmount ?? 0),
+        );
+      } catch (error) {
+        console.log(error);
+        console.error(
+          'Failed to send application confirmation email:',
+          error instanceof Error ? error.message : error,
+        );
+      }
+
       // TODO: Send to CRM
       // await this.crmService.sendLead({
       //   ...lead.toJSON(),
       // });
 
       return {
+        lead: application,
         success: true,
         message: 'Lead submitted successfully',
       };
