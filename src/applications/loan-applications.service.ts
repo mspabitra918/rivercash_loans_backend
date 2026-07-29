@@ -17,6 +17,7 @@ import {
 import { resolvePagination } from '../common/utils/pagination';
 import { Op, Sequelize } from 'sequelize';
 import { EncryptionService } from '../common/crypto/encryption.service';
+import { RecaptchaService } from 'src/recaptcha/recaptcha.service';
 // import { CrmService } from 'src/crm/crm.service';
 export interface RequestMeta {
   ipAddress: string;
@@ -37,6 +38,8 @@ export class LoanApplicationsService {
     @InjectModel(LoanApplication)
     private readonly loanApplicationRepository: typeof LoanApplication,
     private readonly encryption: EncryptionService,
+    private readonly recaptchaService: RecaptchaService,
+
     // private readonly crmService: CrmService,
   ) {}
 
@@ -60,10 +63,25 @@ export class LoanApplicationsService {
     if (dto.website) {
       throw new BadRequestException('Spam detected');
     }
-    try {
-      // TODO: Verify reCAPTCHA
 
-      // TODO: Check restricted state
+    // 2. TCPA consent
+    if (!dto.consent) {
+      throw new BadRequestException('TCPA consent is required');
+    }
+    try {
+      // 3. Verify reCAPTCHA
+      // if (!dto.recaptchaToken) {
+      //   throw new BadRequestException('reCAPTCHA token is required');
+      // }
+
+      // const captchaResult = await this.recaptchaService.verify(
+      //   dto.recaptchaToken,
+      //   ipAddress,
+      // );
+
+      // if (!captchaResult.success) {
+      //   throw new BadRequestException('reCAPTCHA verification failed');
+      // }
 
       // TODO: Save in database
       await this.loanApplicationRepository.create({
