@@ -32,7 +32,7 @@ export class AdminController {
     const [applications, messages, unsubscribe, doNotSell] = await Promise.all([
       this.loanApplicationsService.countAll(),
       this.contacts.countAll(),
-      this.doNotSell.countAll(),
+      this.unsubscribe.countAll(),
       this.doNotSell.countAll(),
     ]);
     return { applications, messages, unsubscribe, doNotSell };
